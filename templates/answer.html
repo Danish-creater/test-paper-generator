@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Answer generator</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">{% if current_user %}<div class="userbar"><span>{{ current_user.name }} · {{ current_user.role|capitalize }}</span><form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button type="submit">Log out</button></form></div>{% endif %}
+<header class="hero compact"><div class="tag">TEACHER TOOL</div><h1>Answer generator</h1><p>Type any question; the solver, the solved-question bank (and an LLM if configured) produce the answer and marking points.</p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<form class="panel authform" method="post">{{ csrf() }}
+<label>Question<textarea name="question" rows="4" style="width:100%;padding:10px;border-radius:9px;border:1px solid #dce3ed;font:inherit">{{ form.get('question','') }}</textarea></label>
+<label>Options (MCQ only, one per line)<textarea name="options" rows="4" style="width:100%;padding:10px;border-radius:9px;border:1px solid #dce3ed;font:inherit">{{ form.get('options','') }}</textarea></label>
+<label>Marks<input name="marks" value="{{ form.get('marks','1') }}"></label>
+<button class="primary" type="submit">Generate answer <span>→</span></button></form>
+{% if result %}<div class="panel" style="margin-top:18px"><h2>Answer</h2><p class="qtext"><b>{{ result.answer or '—' }}</b></p><p class="qtext explanation">{{ result.explanation }}</p>
+{% if result.rubric.points %}<p class="qtext explanation"><b>Marking points:</b> {{ result.rubric.points|join(' • ') }}</p>{% endif %}<p class="chapter">Method: {{ result.method }}</p></div>{% endif %}
+<a class="secondary" href="/">Back</a></main></body></html>

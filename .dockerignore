@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.git/
+data/users.db
+data/secret.key
+data/teacher_code.txt
+tests/fonts/
+tests/sample_synthetic_sheet.jpg

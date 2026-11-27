@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log in</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="shell narrow">
+<header class="hero compact"><div class="tag">CLASS XII • EXAM PRACTICE</div><h1>Log in</h1><p>Students and teachers sign in to create practice papers.</p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<form class="panel authform" method="post" action="{{ url_for('login', next=request.args.get('next')) }}">{{ csrf() }}
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Log in <span>→</span></button>
+<p class="note">New here? <a href="{{ url_for('register') }}">Create an account</a></p></form></main></body></html>

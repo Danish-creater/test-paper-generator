@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage users</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="shell narrow">
+<header class="hero compact"><div class="tag">TEACHER</div><h1>Manage users</h1><p>Teacher sign-up code: <b>{{ code }}</b></p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<div class="panel"><table class="users"><tr><th>Name</th><th>Username</th><th>Role</th><th>Reset password</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.username }}</td><td>{{ r.role }}</td>
+<td><form method="post" action="{{ url_for('reset_password', uid=r.id) }}" class="row">{{ csrf() }}<input type="password" name="password" placeholder="new password" minlength="8" required><button type="submit">Set</button></form></td>
+<td>{% if r.id != current_user.id %}<form method="post" action="{{ url_for('delete_user', uid=r.id) }}" onsubmit="return confirm('Delete this account?')">{{ csrf() }}<button type="submit" class="danger">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('regenerate_code') }}" class="row">{{ csrf() }}<button type="submit">Generate a new teacher code</button></form>
+<a class="secondary" href="{{ url_for('index') }}">← Back to generator</a></div></main></body></html>

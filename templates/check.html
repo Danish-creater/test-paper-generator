@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Answer sheet result</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">{% if current_user %}<div class="userbar"><span>{{ current_user.name }} · {{ current_user.role|capitalize }}</span><form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button type="submit">Log out</button></form></div>{% endif %}
+<header class="hero compact"><div class="tag">ANSWER SHEET CHECKED</div><h1>{{ '%g'|format(result.total) }} / {{ '%g'|format(result.max) }}</h1><p>{{title}} · {{result.percent}}% · read with {{backend}} · answers found for {{found}} of {{result.rows|length}} questions{% if result.manual %} · {{result.manual}} need teacher review{% endif %}</p></header>
+<div class="panel paper">
+<table class="users result"><tr><th>Q</th><th>Student answer (as read)</th>{% if show_key %}<th>Model answer</th>{% endif %}<th>Marks</th><th>Feedback</th></tr>
+{% for r in result.rows %}<tr class="v-{{r.verdict}}"><td>{{r.no}}</td><td>{{ r.student or '—' }}</td>{% if show_key %}<td>{{ r.key }}</td>{% endif %}<td><b>{{ '—' if r.awarded is none else '%g'|format(r.awarded) }}</b>/{{ '%g'|format(r.max) }}</td><td>{{ r.feedback }}</td></tr>{% endfor %}
+</table>
+<details style="margin-top:18px"><summary>Text read from the sheet</summary><pre class="qtext">{{ ocr_text }}</pre></details>
+<a class="secondary" href="/">Back</a>
+<p class="note">Automatic marking is a first pass. Review partial and long answers before recording marks.</p></div></main></body></html>

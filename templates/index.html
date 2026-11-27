@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Paper Generator</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">{% if current_user %}<div class="userbar"><span>{{ current_user.name }} · {{ current_user.role|capitalize }}</span>{% if current_user.role=='teacher' %}<a href="{{ url_for('users') }}">Manage users</a>{% endif %}<form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button type="submit">Log out</button></form></div>{% endif %}
+<header class="hero"><div class="tag">CLASS 1–8 &amp; XII • EXAM PRACTICE</div><h1>Test Paper Generator</h1><p>Create a practice paper with a full answer key, then upload the handwritten answer sheet to get it checked.</p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<form class="panel" action="/generate" method="post">{{ csrf() }}
+<section><h2>01 <span>Choose class and subject</span></h2>
+<div class="grid"><label class="wide">Class<select name="cls" id="cls">{% for c in classes %}<option value="{{c}}" {% if c==12 %}selected{% endif %}>Class {{c}}{% if c!=12 %} (GMe dataset){% endif %}</option>{% endfor %}</select></label></div>
+<div class="subjects" id="subjects" style="margin-top:14px"></div></section>
+<section><h2>02 <span>Exam configuration</span></h2><div class="grid">
+<label>Board<select name="board">{% for b in boards %}<option>{{b}}</option>{% endfor %}</select></label>
+<label>Difficulty<select name="difficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+<label>Total marks<select name="marks">{% for m in marks %}<option value="{{m}}" {% if m==70 %}selected{% endif %}>{{m}} marks</option>{% endfor %}</select></label>
+<label>Duration<select name="duration">{% for d in durations %}<option {% if d=="3 Hours" %}selected{% endif %}>{{d}}</option>{% endfor %}</select></label>
+<label class="wide">Chapter / topic<select name="topic" id="topic"><option value="">Full syllabus</option></select><small>Chapter choices update when you change the subject.</small></label>
+</div></section>
+<section><h2>03 <span>Question types</span></h2><div class="checks">
+<label><input type="checkbox" name="mcq" checked> Multiple choice (MCQ)</label><label><input type="checkbox" name="short" checked> Short answers</label><label><input type="checkbox" name="long" checked> Long answers</label><label><input type="checkbox" name="case" checked> Case-based questions</label>
+</div></section>
+{% if current_user.role=='teacher' %}<section><h2>04 <span>Answer key</span></h2><label class="answer-toggle"><input type="checkbox" name="answers"> Include answer key and suggested solutions</label></section>{% endif %}
+<button class="primary" type="submit">Generate question paper <span>→</span></button>
+<p class="note">Every click creates a different paper: real CBSE 2024/2025 board questions are mixed with freshly generated numerical and code questions whose answers are computed automatically. Check the latest syllabus and marking scheme before formal use.</p>
+</form>
+<div class="panel" style="margin-top:22px"><h2>Check a handwritten sheet for an original dataset paper</h2>
+<form action="/check-original" method="post" enctype="multipart/form-data" class="authform">{{ csrf() }}
+<label>Paper<select name="paper_id" class="sel">{% for p in gme_papers %}<option>{{p}}</option>{% endfor %}</select></label>
+<label>Answer sheet (photos or PDF; one answer per line starting with its number, e.g. "1. B")<input type="file" name="sheet" accept="image/*,.pdf" multiple required></label>
+<label>Reader<select name="backend" class="sel"><option value="">Automatic</option><option value="tesseract">Tesseract (offline)</option><option value="claude">Claude vision (needs ANTHROPIC_API_KEY)</option></select></label>
+<button class="primary" type="submit">Check answer sheet <span>✓</span></button></form>
+{% if current_user.role=='teacher' %}<a class="secondary" href="{{ url_for('answer_tool') }}">Open the answer generator for any question →</a>{% endif %}</div>
+<footer>Made for Class 12 learning • Practice, revise, improve.</footer></main>
+<script>
+const topics = {{ topics|tojson }};
+const classSubjects = {{ class_subjects|tojson }};
+const clsSel = document.getElementById('cls'), box = document.getElementById('subjects');
+const topicSelect = document.getElementById('topic');
+function updateTopics(){
+ const sel = document.querySelector('input[name="subject"]:checked'); if(!sel) return;
+ topicSelect.innerHTML = '<option value="">Full syllabus</option>';
+ (topics[clsSel.value + '|' + sel.value] || []).forEach(t => { const o=document.createElement('option'); o.value=t; o.textContent=t; topicSelect.appendChild(o); });
+}
+function updateSubjects(){
+ box.innerHTML='';
+ (classSubjects[clsSel.value]||[]).forEach((s,i)=>{const l=document.createElement('label');l.className='subject';
+  const r=document.createElement('input');r.type='radio';r.name='subject';r.value=s;r.checked=i===0;r.addEventListener('change',updateTopics);
+  const b=document.createElement('b');b.textContent=s;l.append(r,b);box.appendChild(l);});
+ updateTopics();
+}
+clsSel.addEventListener('change', updateSubjects); updateSubjects();
+</script></body></html>

@@ -1,0 +1,27 @@
+{% macro hidden(paper, with_seed) %}{{ csrf() }}
+<input type="hidden" name="cls" value="{{paper.cls}}"><input type="hidden" name="subject" value="{{paper.subject}}"><input type="hidden" name="board" value="{{paper.board}}"><input type="hidden" name="marks" value="{{paper.requested}}"><input type="hidden" name="duration" value="{{paper.duration}}"><input type="hidden" name="difficulty" value="{{paper.difficulty}}"><input type="hidden" name="topic" value="{{'' if paper.topic=='Full syllabus' else paper.topic}}">
+{% for t in paper.types %}<input type="hidden" name="{{t}}" value="on">{% endfor %}{% if paper.include_answers %}<input type="hidden" name="answers" value="on">{% endif %}
+{% if with_seed %}<input type="hidden" name="seed" value="{{paper.seed}}">{% endif %}
+{% endmacro %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generated Question Paper</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="shell">{% if current_user %}<div class="userbar"><span>{{ current_user.name }} · {{ current_user.role|capitalize }}</span>{% if current_user.role=='teacher' %}<a href="{{ url_for('users') }}">Manage users</a>{% endif %}<form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button type="submit">Log out</button></form></div>{% endif %}<header class="hero compact"><div class="tag">YOUR PRACTICE PAPER</div><h1>{{paper.subject}} • Class {{ "XII" if paper.cls==12 else paper.cls }}</h1><p>{{paper.board}} · {{paper.topic}} · {{paper.date}}</p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<div class="panel paper">
+<div class="paper-meta"><div><small>MAXIMUM MARKS</small><b>{{paper.total}}</b></div><div><small>DURATION</small><b>{{paper.duration}}</b></div><div><small>DIFFICULTY</small><b>{{paper.difficulty}}</b></div></div>
+<h2>General Instructions</h2><ol><li>Attempt all questions.</li><li>Read each question carefully.</li><li>Show steps and working wherever required.</li><li>Marks are indicated against each question.</li></ol>
+{% for sec in paper.sections %}
+<h2>Section {{sec.letter}} — {{sec.title}} <span class="secmarks">[{{sec.marks}} marks]</span></h2>
+{% for q in sec["items"] %}<article class="question"><div class="qtop"><b>Question {{q.no}}</b><span>{{q.marks}} mark{{'s' if q.marks>1 else ''}}</span></div><div class="chapter">{{q.chapter}} · {{type_labels[q.type]}} · {{q.source}}</div><p class="qtext">{{q.question}}</p>{% if q.options %}<ol class="options" type="A">{% for opt in q.options %}<li>{{opt}}</li>{% endfor %}</ol>{% endif %}</article>{% endfor %}
+{% endfor %}
+{% if paper.include_answers %}<div class="answers"><h2>Answer key &amp; marking scheme</h2>{% for q in paper.questions %}<article class="question"><b>Q{{q.no}}. Answer</b><p class="qtext">{{q.answer}}</p><p class="explanation qtext"><b>Marking / explanation:</b> {{q.explanation}}</p>{% if q.rubric and q.rubric.points|length > 1 %}<p class="explanation qtext"><b>Key points:</b> {{ q.rubric.points|join(" • ") }}</p>{% endif %}<p class="chapter">Answer source: {{q.answer_method}}</p></article>{% endfor %}</div>{% endif %}
+<div class="download-form">
+{% if not paper.hindi %}<form action="/download" method="post" class="inline">{{ hidden(paper, true) }}<button class="primary" type="submit">Download PDF <span>↓</span></button></form>{% endif %}
+<button class="primary" type="button" onclick="window.print()">Print / Save as PDF <span>🖨</span></button>
+<form action="/generate" method="post" class="inline">{{ hidden(paper, false) }}<button class="primary alt" type="submit">New paper, same settings <span>↻</span></button></form>
+<a class="secondary" href="/">Change settings</a></div>
+<div class="panel checkbox"><h2>Check the handwritten answers for this paper</h2>
+<form action="/check" method="post" enctype="multipart/form-data" class="authform">{{ hidden(paper, true) }}
+<label>Answer sheet (photos or PDF). Start each answer on a new line with its question number, e.g. "1. B", "14) vein".<input type="file" name="sheet" accept="image/*,.pdf" multiple required></label>
+<label>Reader<select name="backend" class="sel"><option value="">Automatic</option><option value="tesseract">Tesseract (offline)</option><option value="claude">Claude vision (needs ANTHROPIC_API_KEY)</option></select></label>
+<button class="primary" type="submit">Check answer sheet <span>✓</span></button></form></div>
+</div><footer>Review the official syllabus and verify all questions before using as an assessment.</footer></main></body></html>

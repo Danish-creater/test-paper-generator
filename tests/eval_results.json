@@ -1,0 +1,590 @@
+{
+ "answer_generator": {
+  "generated_papers": 174,
+  "questions": 3320,
+  "with_answer": 3320,
+  "with_rubric": 3308,
+  "answer_sources": {
+   "answer key": 3320
+  },
+  "solver_maths_mcq": {
+   "attempted": 5,
+   "correct": 5,
+   "examples": [
+    {
+     "q": "Write the number name for 79.",
+     "solver": "C. Seventy nine",
+     "key": "C. Seventy nine",
+     "ok": true
+    },
+    {
+     "q": "Write the number name for 10,00,00,000.",
+     "solver": "B. Ten crore",
+     "key": "B. Ten crore",
+     "ok": true
+    },
+    {
+     "q": "Write the Roman Numeral for 489.",
+     "solver": "A. CDLXXXIX",
+     "key": "A. CDLXXXIX",
+     "ok": true
+    },
+    {
+     "q": "Find the profit if C.P. = ~180 and S.P. = %275.",
+     "solver": "B. 95",
+     "key": "B. 95",
+     "ok": true
+    },
+    {
+     "q": "A factory produces 360 machines in 30 days. How many\nmachines does the factory produce in ",
+     "solver": "C. 240",
+     "key": "C. 240",
+     "ok": true
+    }
+   ]
+  },
+  "leave_one_out": {
+   "questions": 1105,
+   "answered": 427,
+   "correct": 397
+  }
+ },
+ "handwriting": {
+  "sheets": 57,
+  "pages": 97,
+  "questions": 1269,
+  "answer_segmentation_accuracy": 0.675,
+  "question_mark_agreement": 0.644,
+  "grader_vs_truth_on_typed_answers": 0.98,
+  "char_error_rate": 0.418,
+  "mean_abs_total_error": 10.88,
+  "mean_max_marks": 34.0,
+  "sheets_within_10pct": 0.211,
+  "ocr_seconds_per_page": 2.06,
+  "agreement_by_font": {
+   "gochi-hand-latin-400-normal.ttf": 0.856,
+   "rock-salt-latin-400-normal.ttf": 0.445,
+   "caveat-latin-400-normal.ttf": 0.774,
+   "indie-flower-latin-400-normal.ttf": 0.6,
+   "shadows-into-light-latin-400-normal.ttf": 0.322,
+   "kalam-latin-400-normal.ttf": 0.649,
+   "patrick-hand-latin-400-normal.ttf": 0.873,
+   "kalam-devanagari-400-normal.ttf": 0.4
+  }
+ },
+ "sheets": [
+  {
+   "sheet": "GMe-C7-Phy",
+   "student": "strong",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 36.0,
+   "auto_marks": 31.0,
+   "max": 36.0,
+   "answers_found": "22/24"
+  },
+  {
+   "sheet": "GMe-C7-Phy",
+   "student": "average",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 32.0,
+   "auto_marks": 3.0,
+   "max": 36.0,
+   "answers_found": "16/24"
+  },
+  {
+   "sheet": "GMe-C7-Phy",
+   "student": "weak",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 10.0,
+   "auto_marks": 9.0,
+   "max": 36.0,
+   "answers_found": "24/24"
+  },
+  {
+   "sheet": "GMe-C8-Phy",
+   "student": "strong",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 26.5,
+   "auto_marks": 7.0,
+   "max": 38.0,
+   "answers_found": "11/24"
+  },
+  {
+   "sheet": "GMe-C8-Phy",
+   "student": "average",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 26.0,
+   "auto_marks": 22.0,
+   "max": 38.0,
+   "answers_found": "18/23"
+  },
+  {
+   "sheet": "GMe-C8-Phy",
+   "student": "weak",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 15.0,
+   "auto_marks": 15.0,
+   "max": 38.0,
+   "answers_found": "23/24"
+  },
+  {
+   "sheet": "GMe-C8-Eng",
+   "student": "strong",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 27.0,
+   "auto_marks": 23.0,
+   "max": 34.0,
+   "answers_found": "22/24"
+  },
+  {
+   "sheet": "GMe-C8-Eng",
+   "student": "average",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 23.0,
+   "auto_marks": 14.0,
+   "max": 34.0,
+   "answers_found": "21/24"
+  },
+  {
+   "sheet": "GMe-C8-Eng",
+   "student": "weak",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 15.5,
+   "auto_marks": 14.5,
+   "max": 34.0,
+   "answers_found": "21/23"
+  },
+  {
+   "sheet": "GMe-C7-Eng",
+   "student": "strong",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 92.0,
+   "auto_marks": 0.0,
+   "max": 96.0,
+   "answers_found": "7/23"
+  },
+  {
+   "sheet": "GMe-C7-Eng",
+   "student": "average",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 76.5,
+   "auto_marks": 20.0,
+   "max": 96.0,
+   "answers_found": "16/23"
+  },
+  {
+   "sheet": "GMe-C7-Eng",
+   "student": "weak",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 29.0,
+   "auto_marks": 23.0,
+   "max": 96.0,
+   "answers_found": "19/23"
+  },
+  {
+   "sheet": "GMe-C8-Bio",
+   "student": "strong",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 26.0,
+   "auto_marks": 0.0,
+   "max": 26.0,
+   "answers_found": "4/20"
+  },
+  {
+   "sheet": "GMe-C8-Bio",
+   "student": "average",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 11.0,
+   "auto_marks": 7.0,
+   "max": 26.0,
+   "answers_found": "14/18"
+  },
+  {
+   "sheet": "GMe-C8-Bio",
+   "student": "weak",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 9.5,
+   "auto_marks": 3.5,
+   "max": 26.0,
+   "answers_found": "17/19"
+  },
+  {
+   "sheet": "GMe-C3-EVS",
+   "student": "strong",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 30.0,
+   "auto_marks": 25.0,
+   "max": 32.0,
+   "answers_found": "19/22"
+  },
+  {
+   "sheet": "GMe-C3-EVS",
+   "student": "average",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 19.0,
+   "auto_marks": 16.0,
+   "max": 32.0,
+   "answers_found": "17/20"
+  },
+  {
+   "sheet": "GMe-C3-EVS",
+   "student": "weak",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 12.0,
+   "auto_marks": 0.0,
+   "max": 32.0,
+   "answers_found": "9/21"
+  },
+  {
+   "sheet": "GMe-C1-Maths",
+   "student": "strong",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 17.0,
+   "auto_marks": 9.0,
+   "max": 19.0,
+   "answers_found": "9/11"
+  },
+  {
+   "sheet": "GMe-C1-Maths",
+   "student": "average",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 15.5,
+   "auto_marks": 0.0,
+   "max": 19.0,
+   "answers_found": "5/11"
+  },
+  {
+   "sheet": "GMe-C1-Maths",
+   "student": "weak",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 12.0,
+   "auto_marks": 0.0,
+   "max": 19.0,
+   "answers_found": "1/11"
+  },
+  {
+   "sheet": "GMe-C3-Maths",
+   "student": "strong",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 36.0,
+   "auto_marks": 31.5,
+   "max": 36.0,
+   "answers_found": "23/24"
+  },
+  {
+   "sheet": "GMe-C3-Maths",
+   "student": "average",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 25.0,
+   "auto_marks": 22.5,
+   "max": 36.0,
+   "answers_found": "20/22"
+  },
+  {
+   "sheet": "GMe-C3-Maths",
+   "student": "weak",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 7.5,
+   "auto_marks": 3.5,
+   "max": 36.0,
+   "answers_found": "16/21"
+  },
+  {
+   "sheet": "GMe-C8-Maths-CBSE",
+   "student": "strong",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 24.0,
+   "auto_marks": 12.5,
+   "max": 25.0,
+   "answers_found": "14/17"
+  },
+  {
+   "sheet": "GMe-C8-Maths-CBSE",
+   "student": "average",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 13.0,
+   "auto_marks": 12.0,
+   "max": 25.0,
+   "answers_found": "14/16"
+  },
+  {
+   "sheet": "GMe-C8-Maths-CBSE",
+   "student": "weak",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 9.0,
+   "auto_marks": 0.0,
+   "max": 25.0,
+   "answers_found": "5/16"
+  },
+  {
+   "sheet": "GMe-C4-EVS",
+   "student": "strong",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 29.0,
+   "auto_marks": 24.0,
+   "max": 34.0,
+   "answers_found": "21/24"
+  },
+  {
+   "sheet": "GMe-C4-EVS",
+   "student": "average",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 17.0,
+   "auto_marks": 16.0,
+   "max": 34.0,
+   "answers_found": "19/24"
+  },
+  {
+   "sheet": "GMe-C4-EVS",
+   "student": "weak",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 17.5,
+   "auto_marks": 11.0,
+   "max": 34.0,
+   "answers_found": "16/23"
+  },
+  {
+   "sheet": "generated C1 Computer",
+   "student": "strong",
+   "font": "patrick-hand-latin-400-normal.ttf",
+   "true_marks": 32.0,
+   "auto_marks": 28.0,
+   "max": 34.0,
+   "answers_found": "21/24"
+  },
+  {
+   "sheet": "generated C1 Computer",
+   "student": "average",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 22.0,
+   "auto_marks": 1.0,
+   "max": 34.0,
+   "answers_found": "5/23"
+  },
+  {
+   "sheet": "generated C1 Computer",
+   "student": "weak",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 14.0,
+   "auto_marks": 0.5,
+   "max": 34.0,
+   "answers_found": "6/22"
+  },
+  {
+   "sheet": "generated C2 Hindi",
+   "student": "strong",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 3.0,
+   "auto_marks": 0.0,
+   "max": 3.0,
+   "answers_found": "0/3"
+  },
+  {
+   "sheet": "generated C2 Hindi",
+   "student": "average",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 3.0,
+   "auto_marks": 0.0,
+   "max": 3.0,
+   "answers_found": "0/3"
+  },
+  {
+   "sheet": "generated C2 Hindi",
+   "student": "weak",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 1.0,
+   "auto_marks": 0.0,
+   "max": 3.0,
+   "answers_found": "2/3"
+  },
+  {
+   "sheet": "generated C3 English",
+   "student": "strong",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 36.0,
+   "auto_marks": 26.0,
+   "max": 40.0,
+   "answers_found": "26/32"
+  },
+  {
+   "sheet": "generated C3 English",
+   "student": "average",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 19.0,
+   "auto_marks": 9.0,
+   "max": 40.0,
+   "answers_found": "17/29"
+  },
+  {
+   "sheet": "generated C3 English",
+   "student": "weak",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 16.5,
+   "auto_marks": 5.5,
+   "max": 40.0,
+   "answers_found": "11/30"
+  },
+  {
+   "sheet": "generated C4 Hindi",
+   "student": "strong",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 1.0,
+   "auto_marks": 0.0,
+   "max": 2.0,
+   "answers_found": "0/2"
+  },
+  {
+   "sheet": "generated C4 Hindi",
+   "student": "average",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 0.0,
+   "auto_marks": 0.0,
+   "max": 2.0,
+   "answers_found": "0/1"
+  },
+  {
+   "sheet": "generated C4 Hindi",
+   "student": "weak",
+   "font": "kalam-devanagari-400-normal.ttf",
+   "true_marks": 1.0,
+   "auto_marks": 0.0,
+   "max": 2.0,
+   "answers_found": "0/2"
+  },
+  {
+   "sheet": "generated C5 Mathematics",
+   "student": "strong",
+   "font": "patrick-hand-latin-400-normal.ttf",
+   "true_marks": 27.0,
+   "auto_marks": 26.0,
+   "max": 31.0,
+   "answers_found": "22/23"
+  },
+  {
+   "sheet": "generated C5 Mathematics",
+   "student": "average",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 18.5,
+   "auto_marks": 15.0,
+   "max": 31.0,
+   "answers_found": "22/22"
+  },
+  {
+   "sheet": "generated C5 Mathematics",
+   "student": "weak",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 16.0,
+   "auto_marks": 7.5,
+   "max": 31.0,
+   "answers_found": "18/21"
+  },
+  {
+   "sheet": "generated C6 English",
+   "student": "strong",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 39.0,
+   "auto_marks": 6.0,
+   "max": 40.0,
+   "answers_found": "11/32"
+  },
+  {
+   "sheet": "generated C6 English",
+   "student": "average",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 23.0,
+   "auto_marks": 14.0,
+   "max": 40.0,
+   "answers_found": "20/31"
+  },
+  {
+   "sheet": "generated C6 English",
+   "student": "weak",
+   "font": "gochi-hand-latin-400-normal.ttf",
+   "true_marks": 14.0,
+   "auto_marks": 10.5,
+   "max": 40.0,
+   "answers_found": "27/31"
+  },
+  {
+   "sheet": "generated C7 Mathematics",
+   "student": "strong",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 39.0,
+   "auto_marks": 32.0,
+   "max": 40.0,
+   "answers_found": "21/24"
+  },
+  {
+   "sheet": "generated C7 Mathematics",
+   "student": "average",
+   "font": "rock-salt-latin-400-normal.ttf",
+   "true_marks": 24.5,
+   "auto_marks": 0.5,
+   "max": 40.0,
+   "answers_found": "2/22"
+  },
+  {
+   "sheet": "generated C7 Mathematics",
+   "student": "weak",
+   "font": "patrick-hand-latin-400-normal.ttf",
+   "true_marks": 22.0,
+   "auto_marks": 18.0,
+   "max": 40.0,
+   "answers_found": "18/23"
+  },
+  {
+   "sheet": "generated C8 Mathematics",
+   "student": "strong",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 37.0,
+   "auto_marks": 30.0,
+   "max": 40.0,
+   "answers_found": "19/24"
+  },
+  {
+   "sheet": "generated C8 Mathematics",
+   "student": "average",
+   "font": "kalam-latin-400-normal.ttf",
+   "true_marks": 28.0,
+   "auto_marks": 8.5,
+   "max": 40.0,
+   "answers_found": "12/22"
+  },
+  {
+   "sheet": "generated C8 Mathematics",
+   "student": "weak",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 15.0,
+   "auto_marks": 2.0,
+   "max": 40.0,
+   "answers_found": "9/21"
+  },
+  {
+   "sheet": "generated C12 Accountancy",
+   "student": "strong",
+   "font": "caveat-latin-400-normal.ttf",
+   "true_marks": 38.0,
+   "auto_marks": 27.0,
+   "max": 40.0,
+   "answers_found": "18/20"
+  },
+  {
+   "sheet": "generated C12 Accountancy",
+   "student": "average",
+   "font": "indie-flower-latin-400-normal.ttf",
+   "true_marks": 24.0,
+   "auto_marks": 5.5,
+   "max": 40.0,
+   "answers_found": "18/18"
+  },
+  {
+   "sheet": "generated C12 Accountancy",
+   "student": "weak",
+   "font": "shadows-into-light-latin-400-normal.ttf",
+   "true_marks": 21.0,
+   "auto_marks": 5.5,
+   "max": 40.0,
+   "answers_found": "5/20"
+  }
+ ]
+}

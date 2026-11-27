@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body><main class="shell narrow">
+<header class="hero compact"><div class="tag">CLASS XII • EXAM PRACTICE</div><h1>Create account</h1><p>Choose student or teacher. Teachers need the teacher code.</p></header>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+<form class="panel authform" method="post" action="{{ url_for('register') }}">{{ csrf() }}
+<div class="checks"><label><input type="radio" name="role" value="student" {% if form.get('role','student')=='student' %}checked{% endif %}> Student</label><label><input type="radio" name="role" value="teacher" {% if form.get('role')=='teacher' %}checked{% endif %}> Teacher</label></div>
+<label>Full name<input name="name" value="{{ form.get('name','') }}" maxlength="60" required></label>
+<label>Username<input name="username" value="{{ form.get('username','') }}" autocomplete="username" required><small>3–30 characters: lowercase letters, digits, . - _</small></label>
+<label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></label>
+<label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+<label id="codebox">Teacher code<input name="code" autocomplete="off"><small>Only needed for teacher accounts.</small></label>
+<button class="primary" type="submit">Create account <span>→</span></button>
+<p class="note">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></form>
+<script>const box=document.getElementById('codebox');function t(){box.style.display=document.querySelector('input[name=role]:checked').value==='teacher'?'block':'none'}document.querySelectorAll('input[name=role]').forEach(r=>r.addEventListener('change',t));t();</script></main></body></html>
