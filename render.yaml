@@ -3,7 +3,7 @@ services:
   - type: web
     name: test-paper-generator
     runtime: docker
-    plan: starter            # 'free' also works, but sleeps when idle and accounts reset on every redeploy (no disk)
+    plan: free            # 'free' also works, but sleeps when idle and accounts reset on every redeploy (no disk)
     healthCheckPath: /login
     envVars:
       - key: SECRET_KEY
@@ -15,6 +15,3 @@ services:
       - key: ANTHROPIC_API_KEY # optional: better handwriting/Hindi reading + answers for any question
         sync: false
     disk:                      # keeps user accounts across deploys (needs a paid instance type)
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
